@@ -1,0 +1,6 @@
+# Never commit local credentials or logs!
+.env
+*.log
+__pycache__/
+*.pyc
+.DS_Store

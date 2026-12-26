@@ -1,0 +1,72 @@
+name: Olivia Rodrigo LA Ticket Tracker
+
+on:
+  schedule:
+    # Daytime (approx 7 AM - 11 PM PT / 8 AM - 12 AM MT): every 15 minutes
+    - cron: "*/15 15-23,0-6 * * *"
+    # Overnight (approx 11 PM - 7 AM PT): once an hour
+    - cron: "0 7-14 * * *"
+  workflow_dispatch:
+    inputs:
+      max_price:
+        description: "Override max all-in price in USD (leave blank for default 300)"
+        required: false
+        default: ""
+      test_sms:
+        description: "Send a test SMS instead of scanning (true/false)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: olivia-la-ticket-tracker
+  cancel-in-progress: false
+
+jobs:
+  check-tickets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run LA ticket scan & update dashboard
+        env:
+          MAX_PRICE: ${{ inputs.max_price || secrets.MAX_PRICE || '300' }}
+          DISPLAY_TIMEZONE: ${{ secrets.DISPLAY_TIMEZONE || 'America/Los_Angeles' }}
+          QUIET_HOURS_ENABLED: ${{ secrets.QUIET_HOURS_ENABLED || 'true' }}
+          QUIET_START_HOUR: ${{ secrets.QUIET_START_HOUR || '23' }}
+          QUIET_END_HOUR: ${{ secrets.QUIET_END_HOUR || '7' }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST || 'smtp.gmail.com' }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || '587' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+          SMS_GATEWAY_EMAIL: ${{ secrets.SMS_GATEWAY_EMAIL }}
+          SEATGEEK_CLIENT_ID: ${{ secrets.SEATGEEK_CLIENT_ID }}
+          SEATGEEK_CLIENT_SECRET: ${{ secrets.SEATGEEK_CLIENT_SECRET }}
+        run: |
+          if [ "${{ inputs.test_sms }}" = "true" ]; then
+            python3 olivia_la_tracker.py --test-sms
+          else
+            python3 olivia_la_tracker.py --dashboard-dir docs
+          fi
+
+      - name: Commit updated dashboard & state
+        if: inputs.test_sms != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/ state.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: update LA ticket dashboard"
+            git push
+          fi

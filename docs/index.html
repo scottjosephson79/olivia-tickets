@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#120b1f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Olivia Rodrigo LA Tickets</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💜</text></svg>" />
+  <style>
+    :root {
+      --bg: #0f0a1a;
+      --card: #1a122b;
+      --card-2: #231838;
+      --border: #332452;
+      --text: #f5f2ff;
+      --muted: #a99bc7;
+      --accent: #a855f7;
+      --accent-soft: rgba(168, 85, 247, 0.18);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 1.25rem;
+      margin: 0 0 4px;
+      letter-spacing: -0.01em;
+    }
+    .meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .target-pill {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: #e9d5ff;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .banner {
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+    .banner-hit {
+      background: var(--green-soft);
+      border-color: var(--green);
+    }
+    .banner-wait {
+      background: var(--card);
+    }
+    .banner-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .banner-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    h2 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 22px 0 10px;
+    }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (min-width: 520px) {
+      .quick-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .quick-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.08s ease, border-color 0.12s ease;
+    }
+    .quick-btn:active { transform: scale(0.98); }
+    .quick-btn:hover { border-color: var(--accent); }
+    .quick-highlight {
+      background: linear-gradient(135deg, rgba(168,85,247,0.22), rgba(59,130,246,0.14));
+      border-color: var(--accent);
+    }
+    .q-name { font-weight: 700; font-size: 0.92rem; }
+    .q-badge { font-size: 0.72rem; color: var(--muted); }
+    .offer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .offer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .offer-row:hover { border-color: var(--accent); }
+    .row-hit {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+    .offer-date { font-weight: 700; font-size: 0.92rem; }
+    .mkt { color: #c084fc; font-weight: 600; }
+    .offer-seat { font-size: 0.82rem; color: var(--text); margin-top: 2px; }
+    .offer-price {
+      font-size: 1.05rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .row-hit .offer-price { color: #4ade80; }
+    .date-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .date-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+    .date-hit { border-color: var(--green); }
+    .date-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .date-title { font-weight: 700; font-size: 0.95rem; }
+    .date-best {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e9d5ff;
+    }
+    .best-hit { color: #4ade80; }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.78rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .pill:hover { border-color: var(--accent); }
+    .pill-sub { color: var(--muted); font-size: 0.72rem; }
+    .pill-cot {
+      border-color: rgba(168, 85, 247, 0.5);
+      color: #e9d5ff;
+    }
+    .muted { color: var(--muted); }
+    footer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>💜 Olivia Rodrigo · LA (Intuit Dome)</h1>
+        <div class="meta">Updated Dec 26, 1:34 PM PST · 24h+ low: $436.51 · SMS secrets not set yet</div>
+      </div>
+      <div class="target-pill">1 Seat ≤ $300</div>
+    </header>
+
+    <div class="banner banner-wait">
+      <div class="banner-title">Cheapest LA Single Right Now: $436.51</div>
+      <div class="banner-sub">$136.51 above your $300 target · Wed Jan 20 · Sec T6 Row 2 (TicketSmarter)</div>
+    </div>
+
+    <h2>Quick Check All Sites</h2>
+    <div class="quick-grid">
+      <a class="quick-btn quick-highlight" href="https://www.ticketmaster.com/olivia-rodrigo-tickets/artist/2753176" target="_blank" rel="noopener"><span class="q-name">Ticketmaster</span><span class="q-badge">Face Value Exchange</span></a><a class="quick-btn quick-highlight" href="https://cashortrade.org/olivia-rodrigo-tickets" target="_blank" rel="noopener"><span class="q-name">CashorTrade</span><span class="q-badge">Face Value Only</span></a><a class="quick-btn" href="https://www.tickpick.com/buy-olivia-rodrigo-tickets/" target="_blank" rel="noopener"><span class="q-name">TickPick</span><span class="q-badge">$0 Buyer Fees</span></a><a class="quick-btn" href="https://www.stubhub.com/olivia-rodrigo-tickets/performer/101864867" target="_blank" rel="noopener"><span class="q-name">StubHub</span><span class="q-badge">Largest Inventory</span></a><a class="quick-btn" href="https://seatgeek.com/olivia-rodrigo-tickets" target="_blank" rel="noopener"><span class="q-name">SeatGeek</span><span class="q-badge">Deal Score</span></a><a class="quick-btn" href="https://www.vividseats.com/olivia-rodrigo-tickets/performer/130861" target="_blank" rel="noopener"><span class="q-name">Vivid Seats</span><span class="q-badge">Broker Network</span></a><a class="quick-btn" href="https://www.megaseats.com/performers/olivia-rodrigo" target="_blank" rel="noopener"><span class="q-name">MegaSeats</span><span class="q-badge">$0 Buyer Fees</span></a><a class="quick-btn" href="https://aviewfrommyseat.com/venue/Intuit+Dome/" target="_blank" rel="noopener"><span class="q-name">Seat Views</span><span class="q-badge">Intuit Dome Photos</span></a>
+    </div>
+
+    <h2>Cheapest Unobstructed Singles (Live)</h2>
+    <div class="offer-list">
+      <a class="offer-row" href="https://www.ticketsmarter.com/e/olivia-rodrigo-tickets-inglewood-1-20-2027-intuit-dome/3375468" target="_blank" rel="noopener"><div class="offer-left"><div class="offer-date">Wed Jan 20 · <span class="mkt">TicketSmarter</span></div><div class="offer-seat">Sec T6 · Row 2 <span class="muted">(all-in)</span></div></div><div class="offer-price">$436.51</div></a>
+<a class="offer-row" href="https://www.ticketsmarter.com/e/olivia-rodrigo-tickets-inglewood-1-25-2027-intuit-dome/3376174" target="_blank" rel="noopener"><div class="offer-left"><div class="offer-date">Mon Jan 25 · <span class="mkt">TicketSmarter</span></div><div class="offer-seat">Sec TERR23 · Row 6 <span class="muted">(base $428 + $43 fee)</span></div></div><div class="offer-price">$470.70</div></a>
+<a class="offer-row" href="https://www.ticketsmarter.com/e/olivia-rodrigo-with-the-last-dinner-party-and-devon-again-tickets-inglewood-1-13-2027-intuit-dome/3369668" target="_blank" rel="noopener"><div class="offer-left"><div class="offer-date">Wed Jan 13 · <span class="mkt">TicketSmarter</span></div><div class="offer-seat">Sec T 12 · Row 3 <span class="muted">(all-in)</span></div></div><div class="offer-price">$486.13</div></a>
+<a class="offer-row" href="https://www.ticketsmarter.com/e/olivia-rodrigo-tickets-inglewood-1-29-2027-intuit-dome/3376202" target="_blank" rel="noopener"><div class="offer-left"><div class="offer-date">Fri Jan 29 · <span class="mkt">TicketSmarter</span></div><div class="offer-seat">Sec TERR30 · Row 14 <span class="muted">(all-in)</span></div></div><div class="offer-price">$486.88</div></a>
+<a class="offer-row" href="https://gametime.co/concert/olivia-rodrigo-tickets/1-20-2027-inglewood-ca-intuit-dome/events/69faa7a82a2c396d995b4255" target="_blank" rel="noopener"><div class="offer-left"><div class="offer-date">Wed Jan 20 · <span class="mkt">Gametime</span></div><div class="offer-seat">Sec T6 · Row 2 <span class="muted">(base $438 + $66 fee)</span></div></div><div class="offer-price">$504.00</div></a>
+<a class="offer-row" href="https://gametime.co/concert/olivia-rodrigo-tickets/1-20-2027-inglewood-ca-intuit-dome/events/69faa7a82a2c396d995b4255" target="_blank" rel="noopener"><div class="offer-left"><div class="offer-date">Wed Jan 20 · <span class="mkt">Gametime</span></div><div class="offer-seat">Sec T9 · Row 5 <span class="muted">(base $442 + $67 fee)</span></div></div><div class="offer-price">$509.00</div></a>
+<a class="offer-row" href="https://gametime.co/concert/olivia-rodrigo-tickets/1-24-2027-inglewood-ca-intuit-dome/events/69faf0662ad987d418f48434" target="_blank" rel="noopener"><div class="offer-left"><div class="offer-date">Sun Jan 24 · <span class="mkt">Gametime</span></div><div class="offer-seat">Sec T9 · Row 11 <span class="muted">(base $455 + $69 fee)</span></div></div><div class="offer-price">$524.00</div></a>
+<a class="offer-row" href="https://gametime.co/concert/olivia-rodrigo-tickets/1-13-2027-inglewood-ca-intuit-dome/events/69f3665ed727a91f5c9f1f81" target="_blank" rel="noopener"><div class="offer-left"><div class="offer-date">Wed Jan 13 · <span class="mkt">Gametime</span></div><div class="offer-seat">Sec T25 · Row 13W <span class="muted">(base $456 + $69 fee)</span></div></div><div class="offer-price">$525.00</div></a>
+    </div>
+
+    <h2>All 10 LA Nights (Jan 2027)</h2>
+    <div class="date-list">
+      <div class="date-card"><div class="date-head"><span class="date-title">Tue, Jan 12</span><span class="date-best">From $571.28</span></div><div class="pill-row"><a class="pill" href="https://gametime.co/concert/olivia-rodrigo-tickets/1-12-2027-inglewood-ca-intuit-dome/events/69f3662cdfba953fd7102695" target="_blank" rel="noopener">Gametime: <strong>$622</strong> <span class="pill-sub">Sec T12</span></a><a class="pill" href="https://www.ticketsmarter.com/e/olivia-rodrigo-with-the-last-dinner-party-and-devon-again-tickets-inglewood-1-12-2027-intuit-dome/3369667" target="_blank" rel="noopener">TicketSmarter: <strong>$571</strong> <span class="pill-sub">Sec T5</span></a><a class="pill pill-cot" href="https://cashortrade.org/olivia-rodrigo-at-intuit-dome-tickets/event/6bf047f8-59d4-4881-be57-77fe57d471c7" target="_blank" rel="noopener">CashorTrade →</a></div></div><div class="date-card"><div class="date-head"><span class="date-title">Wed, Jan 13</span><span class="date-best">From $486.13</span></div><div class="pill-row"><a class="pill" href="https://gametime.co/concert/olivia-rodrigo-tickets/1-13-2027-inglewood-ca-intuit-dome/events/69f3665ed727a91f5c9f1f81" target="_blank" rel="noopener">Gametime: <strong>$525</strong> <span class="pill-sub">Sec T25</span></a><a class="pill" href="https://www.ticketsmarter.com/e/olivia-rodrigo-with-the-last-dinner-party-and-devon-again-tickets-inglewood-1-13-2027-intuit-dome/3369668" target="_blank" rel="noopener">TicketSmarter: <strong>$486</strong> <span class="pill-sub">Sec T 12</span></a><a class="pill pill-cot" href="https://cashortrade.org/olivia-rodrigo-at-intuit-dome-tickets/event/9a99d212-5514-4aeb-ba12-62127d3f4ff2" target="_blank" rel="noopener">CashorTrade →</a></div></div><div class="date-card"><div class="date-head"><span class="date-title">Sat, Jan 16</span><span class="date-best">From $551.10</span></div><div class="pill-row"><a class="pill" href="https://gametime.co/concert/olivia-rodrigo-tickets/1-16-2027-inglewood-ca-intuit-dome/events/69f3668323b5f21d9d7f1ef4" target="_blank" rel="noopener">Gametime: <strong>$653</strong> <span class="pill-sub">Sec T27</span></a><a class="pill" href="https://www.ticketsmarter.com/e/olivia-rodrigo-with-the-last-dinner-party-and-devon-again-tickets-inglewood-1-16-2027-intuit-dome/3369669" target="_blank" rel="noopener">TicketSmarter: <strong>$551</strong> <span class="pill-sub">Sec TERR27</span></a><a class="pill pill-cot" href="https://cashortrade.org/olivia-rodrigo-at-intuit-dome-tickets/event/3aac2618-7f6d-455e-b4c5-462333e45404" target="_blank" rel="noopener">CashorTrade →</a></div></div><div class="date-card"><div class="date-head"><span class="date-title">Sun, Jan 17</span><span class="date-best">From $614.48</span></div><div class="pill-row"><a class="pill" href="https://gametime.co/concert/olivia-rodrigo-tickets/1-17-2027-inglewood-ca-intuit-dome/events/69f366b3dfba953fd7102698" target="_blank" rel="noopener">Gametime: <strong>$735</strong> <span class="pill-sub">Sec T28</span></a><a class="pill" href="https://www.ticketsmarter.com/e/olivia-rodrigo-with-the-last-dinner-party-and-devon-again-tickets-inglewood-1-17-2027-intuit-dome/3369670" target="_blank" rel="noopener">TicketSmarter: <strong>$614</strong> <span class="pill-sub">Sec TERRACE 12</span></a><a class="pill pill-cot" href="https://cashortrade.org/olivia-rodrigo-at-intuit-dome-tickets/event/1e9c369c-e826-4086-b5e9-7ae826a7c330" target="_blank" rel="noopener">CashorTrade →</a></div></div><div class="date-card"><div class="date-head"><span class="date-title">Wed, Jan 20</span><span class="date-best">From $436.51</span></div><div class="pill-row"><a class="pill" href="https://gametime.co/concert/olivia-rodrigo-tickets/1-20-2027-inglewood-ca-intuit-dome/events/69faa7a82a2c396d995b4255" target="_blank" rel="noopener">Gametime: <strong>$504</strong> <span class="pill-sub">Sec T6</span></a><a class="pill" href="https://www.ticketsmarter.com/e/olivia-rodrigo-tickets-inglewood-1-20-2027-intuit-dome/3375468" target="_blank" rel="noopener">TicketSmarter: <strong>$437</strong> <span class="pill-sub">Sec T6</span></a><a class="pill pill-cot" href="https://cashortrade.org/olivia-rodrigo-at-intuit-dome-tickets/event/498c7ed8-8f3a-4b5d-a12d-bdf09ffc345a" target="_blank" rel="noopener">CashorTrade →</a></div></div><div class="date-card"><div class="date-head"><span class="date-title">Thu, Jan 21</span><span class="date-best">From $600.00</span></div><div class="pill-row"><a class="pill" href="https://gametime.co/concert/olivia-rodrigo-tickets/1-21-2027-inglewood-ca-intuit-dome/events/69faa7a968d09b14ce98187b" target="_blank" rel="noopener">Gametime: <strong>$600</strong> <span class="pill-sub">Sec T9</span></a><a class="pill" href="https://www.ticketsmarter.com/e/olivia-rodrigo-tickets-inglewood-1-21-2027-intuit-dome/3375469" target="_blank" rel="noopener">TicketSmarter: <strong>$690</strong> <span class="pill-sub">Sec TERR09</span></a><a class="pill pill-cot" href="https://cashortrade.org/olivia-rodrigo-at-intuit-dome-tickets/event/82a0cd27-82cc-44f2-87d8-6f761bf29196" target="_blank" rel="noopener">CashorTrade →</a></div></div><div class="date-card"><div class="date-head"><span class="date-title">Sun, Jan 24</span><span class="date-best">From $524.00</span></div><div class="pill-row"><a class="pill" href="https://gametime.co/concert/olivia-rodrigo-tickets/1-24-2027-inglewood-ca-intuit-dome/events/69faf0662ad987d418f48434" target="_blank" rel="noopener">Gametime: <strong>$524</strong> <span class="pill-sub">Sec T9</span></a><a class="pill" href="https://www.ticketsmarter.com/e/olivia-rodrigo-tickets-inglewood-1-24-2027-intuit-dome/3375586" target="_blank" rel="noopener">TicketSmarter: <strong>$543</strong> <span class="pill-sub">Sec TERR09</span></a><a class="pill pill-cot" href="https://cashortrade.org/olivia-rodrigo-at-intuit-dome-tickets/event/5dc63972-66ef-4707-b470-24184006c569" target="_blank" rel="noopener">CashorTrade →</a></div></div><div class="date-card"><div class="date-head"><span class="date-title">Mon, Jan 25</span><span class="date-best">From $470.70</span></div><div class="pill-row"><a class="pill" href="https://gametime.co/concert/olivia-rodrigo-tickets/1-25-2027-inglewood-ca-intuit-dome/events/69fbfa8a4eac9b352b4edc15" target="_blank" rel="noopener">Gametime: <strong>$544</strong> <span class="pill-sub">Sec T8</span></a><a class="pill" href="https://www.ticketsmarter.com/e/olivia-rodrigo-tickets-inglewood-1-25-2027-intuit-dome/3376174" target="_blank" rel="noopener">TicketSmarter: <strong>$471</strong> <span class="pill-sub">Sec TERR23</span></a><a class="pill pill-cot" href="https://cashortrade.org/olivia-rodrigo-at-intuit-dome-tickets/event/b32f1756-1919-42e1-8796-dc3f647ae7d5" target="_blank" rel="noopener">CashorTrade →</a></div></div><div class="date-card"><div class="date-head"><span class="date-title">Thu, Jan 28</span><span class="date-best">From $573.05</span></div><div class="pill-row"><a class="pill" href="https://gametime.co/concert/olivia-rodrigo-tickets/1-28-2027-inglewood-ca-intuit-dome/events/69fc31e1ee75d863a16fcc24" target="_blank" rel="noopener">Gametime: <strong>$605</strong> <span class="pill-sub">Sec T7</span></a><a class="pill" href="https://www.ticketsmarter.com/e/olivia-rodrigo-tickets-inglewood-1-28-2027-intuit-dome/3376175" target="_blank" rel="noopener">TicketSmarter: <strong>$573</strong> <span class="pill-sub">Sec TERR07</span></a><a class="pill pill-cot" href="https://cashortrade.org/olivia-rodrigo-at-intuit-dome-tickets/event/61ebabf4-a4a9-4cc2-91a4-4a4c97bad4af" target="_blank" rel="noopener">CashorTrade →</a></div></div><div class="date-card"><div class="date-head"><span class="date-title">Fri, Jan 29</span><span class="date-best">From $486.88</span></div><div class="pill-row"><a class="pill" href="https://gametime.co/concert/olivia-rodrigo-tickets/1-29-2027-inglewood-ca-intuit-dome/events/69fde28dd403fe8666eee360" target="_blank" rel="noopener">Gametime: <strong>$547</strong> <span class="pill-sub">Sec T7</span></a><a class="pill" href="https://www.ticketsmarter.com/e/olivia-rodrigo-tickets-inglewood-1-29-2027-intuit-dome/3376202" target="_blank" rel="noopener">TicketSmarter: <strong>$487</strong> <span class="pill-sub">Sec TERR30</span></a><a class="pill pill-cot" href="https://cashortrade.org/olivia-rodrigo-at-intuit-dome-tickets/event/80222155-3532-471c-9109-e373f43f639b" target="_blank" rel="noopener">CashorTrade →</a></div></div>
+    </div>
+
+    <footer>
+      <div>Live feeds: Gametime (473 singles) · TicketSmarter (787 singles)</div>
+      <div style="margin-top:4px;">Filters: 1 ticket purchasable · fees included · obstructed, limited, side &amp; rear-stage views excluded · parking passes excluded.</div>
+    </footer>
+  </div>
+</body>
+</html>
