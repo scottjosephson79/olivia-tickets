@@ -726,12 +726,12 @@ def format_sms_body(offers: Sequence[TicketOffer], max_price: float) -> str:
 
 
 def send_email_to_sms(body: str, subject: str = "") -> None:
-    smtp_host = os.environ.get("SMTP_HOST", "smtp.gmail.com").strip()
-    smtp_port = int(os.environ.get("SMTP_PORT", "587"))
-    smtp_user = os.environ.get("SMTP_USER", "").strip()
-    smtp_password = os.environ.get("SMTP_PASSWORD", "").strip()
-    sms_to = os.environ.get("SMS_GATEWAY_EMAIL", "").strip()
-    from_addr = os.environ.get("SMTP_FROM", smtp_user).strip()
+    smtp_host = (os.environ.get("SMTP_HOST") or "").strip() or "smtp.gmail.com"
+    smtp_port = int((os.environ.get("SMTP_PORT") or "").strip() or "587")
+    smtp_user = (os.environ.get("SMTP_USER") or "").strip()
+    smtp_password = (os.environ.get("SMTP_PASSWORD") or "").strip()
+    sms_to = (os.environ.get("SMS_GATEWAY_EMAIL") or "").strip()
+    from_addr = (os.environ.get("SMTP_FROM") or "").strip() or smtp_user
 
     missing = [
         name
