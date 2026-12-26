@@ -61,7 +61,7 @@ QUICK_LINKS = [
         "name": "Ticketmaster",
         "badge": "Face Value Exchange",
         "highlight": True,
-        "url": "https://www.ticketmaster.com/olivia-rodrigo-tickets/artist/2753176",
+        "url": "https://www.ticketmaster.com/olivia-rodrigo-tickets/artist/2836194",
         "note": "Primary + official face-value resale & cancelled scalper drops",
     },
     {
@@ -75,7 +75,7 @@ QUICK_LINKS = [
         "name": "TickPick",
         "badge": "$0 Buyer Fees",
         "highlight": False,
-        "url": "https://www.tickpick.com/buy-olivia-rodrigo-tickets/",
+        "url": "https://www.tickpick.com/concerts/olivia-rodrigo-tickets/",
         "note": "All-in pricing, no buyer service fees",
     },
     {
@@ -114,6 +114,20 @@ QUICK_LINKS = [
         "note": "Verify section/row sightlines before buying",
     },
 ]
+
+# Exact Ticketmaster Intuit Dome event URLs by YYYY-MM-DD (Primary + Face Value Exchange)
+TICKETMASTER_LA_URLS: Dict[str, str] = {
+    "2027-01-12": "https://www.ticketmaster.com/olivia-rodrigo-the-unraveled-tour-inglewood-california-01-12-2027/event/0900649DE7C663B2",
+    "2027-01-13": "https://www.ticketmaster.com/olivia-rodrigo-the-unraveled-tour-inglewood-california-01-13-2027/event/0900649DE7FE6418",
+    "2027-01-16": "https://www.ticketmaster.com/olivia-rodrigo-the-unraveled-tour-inglewood-california-01-16-2027/event/0900649DE84C64CD",
+    "2027-01-17": "https://www.ticketmaster.com/olivia-rodrigo-the-unraveled-tour-inglewood-california-01-17-2027/event/0900649DE899654B",
+    "2027-01-20": "https://www.ticketmaster.com/olivia-rodrigo-the-unraveled-tour-inglewood-california-01-20-2027/event/090064A4B79AF95E",
+    "2027-01-21": "https://www.ticketmaster.com/olivia-rodrigo-the-unraveled-tour-inglewood-california-01-21-2027/event/090064A4B7A6F97C",
+    "2027-01-24": "https://www.ticketmaster.com/olivia-rodrigo-the-unraveled-tour-inglewood-california-01-24-2027/event/090064A4B7B2F9A0",
+    "2027-01-25": "https://www.ticketmaster.com/olivia-rodrigo-the-unraveled-tour-inglewood-california-01-25-2027/event/090064A4B7BFF9BB",
+    "2027-01-28": "https://www.ticketmaster.com/olivia-rodrigo-the-unraveled-tour-inglewood-california-01-28-2027/event/090064A4B7CBF9E1",
+    "2027-01-29": "https://www.ticketmaster.com/olivia-rodrigo-the-unraveled-tour-inglewood-california-01-29-2027/event/090064A4B7E1FA1A",
+}
 
 # Exact CashorTrade Intuit Dome event URLs by YYYY-MM-DD
 CASHORTRADE_LA_URLS: Dict[str, str] = {
@@ -911,6 +925,12 @@ def write_dashboard(
                     f"{_esc(mname)}: <strong>${o.total_price:.0f}</strong>{vtag} "
                     f'<span class="pill-sub">Sec {_esc(o.section)}</span></a>'
                 )
+        tm_url = TICKETMASTER_LA_URLS.get(dkey)
+        if tm_url:
+            pills.append(
+                f'<a class="pill pill-tm" href="{_esc(tm_url)}" target="_blank" rel="noopener">'
+                f"Ticketmaster →</a>"
+            )
         cot_url = CASHORTRADE_LA_URLS.get(dkey)
         if cot_url:
             pills.append(
@@ -1128,6 +1148,10 @@ def write_dashboard(
     }}
     .pill:hover {{ border-color: var(--accent); }}
     .pill-sub {{ color: var(--muted); font-size: 0.72rem; }}
+    .pill-tm {{
+      border-color: rgba(59, 130, 246, 0.6);
+      color: #bfdbfe;
+    }}
     .pill-cot {{
       border-color: rgba(168, 85, 247, 0.5);
       color: #e9d5ff;
