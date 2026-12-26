@@ -938,6 +938,7 @@ def write_dashboard(
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#120b1f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Olivia Rodrigo LA Tickets</title>
