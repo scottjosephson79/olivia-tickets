@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-27T18:29:59.315617+00:00",
-  "updated_human": "Dec 27, 10:29 AM PST",
+  "updated_at_utc": "2026-12-27T19:15:13.449743+00:00",
+  "updated_human": "Dec 27, 11:15 AM PST",
   "max_price": 300.0,
   "match_count": 0,
   "cheapest_verified": {
@@ -32,8 +32,8 @@
     {
       "name": "TicketSmarter",
       "shows": 10,
-      "listings": 804,
-      "cheapest": 466.97,
+      "listings": 794,
+      "cheapest": 461.36,
       "error": null
     }
   ],
@@ -65,9 +65,9 @@
       "city": "Inglewood, CA",
       "section": "TERR23",
       "row": "6",
-      "base_price": 424.52,
-      "fees": 42.45,
-      "total_price": 466.97,
+      "base_price": 419.42,
+      "fees": 41.94,
+      "total_price": 461.36,
       "url": "https://www.ticketsmarter.com/e/olivia-rodrigo-tickets-inglewood-1-25-2027-intuit-dome/3376174",
       "view_verified": true,
       "notes": ""
