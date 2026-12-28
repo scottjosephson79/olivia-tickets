@@ -1330,11 +1330,12 @@ def run_check(
                 "are not configured yet. Dashboard still updated."
             )
         else:
-            send_email_to_sms(sms_body)
+            subject = f"Olivia Rodrigo LA Ticket <= ${max_price:.0f} ({len(new_matches)} found)"
+            send_email_to_sms(sms_body, subject=subject)
             for o in new_matches:
                 state.mark_alerted(o)
             state.save()
-            print("  SMS alert sent successfully via Email-to-SMS gateway!")
+            print("  Alert sent successfully via SMTP!")
 
     return new_matches
 
@@ -1398,9 +1399,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     load_dotenv(args.env)
 
     if args.test_sms:
-        test_msg = "Test alert from Olivia Rodrigo LA Ticket Tracker! Email-to-SMS is working."
-        send_email_to_sms(test_msg)
-        print("Test SMS sent! Check your phone in 5-30 seconds.")
+        test_msg = "Test alert from Olivia Rodrigo LA Ticket Tracker! Email/SMS alerting is working."
+        send_email_to_sms(test_msg, subject="Olivia Rodrigo LA Tracker — Test Alert")
+        print("Test alert sent! Check your inbox/messages in 5-30 seconds.")
         return 0
 
     max_price = (
