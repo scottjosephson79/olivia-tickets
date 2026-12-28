@@ -722,6 +722,8 @@ def format_sms_body(offers: Sequence[TicketOffer], max_price: float) -> str:
         )
     if len(sorted_offers) > 3:
         lines.append(f"+ {len(sorted_offers) - 3} more matching tickets")
+    dashboard_url = (os.environ.get("DASHBOARD_URL") or "").strip() or "https://scottjosephson79.github.io/olivia-tickets/"
+    lines.append(f"\nDashboard: {dashboard_url}")
     return "\n".join(lines)
 
 
