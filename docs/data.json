@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-28T08:08:06.718792+00:00",
-  "updated_human": "Dec 28, 12:08 AM PST",
+  "updated_at_utc": "2026-12-28T08:19:29.550344+00:00",
+  "updated_human": "Dec 28, 12:19 AM PST",
   "max_price": 300.0,
   "match_count": 0,
   "cheapest_verified": {
@@ -32,7 +32,7 @@
     {
       "name": "TicketSmarter",
       "shows": 10,
-      "listings": 801,
+      "listings": 800,
       "cheapest": 461.36,
       "error": null
     }
@@ -105,23 +105,6 @@
       "url": "https://www.ticketsmarter.com/e/olivia-rodrigo-with-the-last-dinner-party-and-devon-again-tickets-inglewood-1-13-2027-intuit-dome/3369668",
       "view_verified": true,
       "notes": "XFER"
-    },
-    {
-      "marketplace": "Gametime",
-      "event_id": "69faa7a82a2c396d995b4255",
-      "listing_id": "6b0f51d16f681999165ff4c3",
-      "event_name": "Olivia Rodrigo",
-      "event_date": "2027-01-20T19:00:00",
-      "venue": "Intuit Dome",
-      "city": "Inglewood, CA",
-      "section": "T9",
-      "row": "5",
-      "base_price": 442.0,
-      "fees": 67.0,
-      "total_price": 509.0,
-      "url": "https://gametime.co/concert/olivia-rodrigo-tickets/1-20-2027-inglewood-ca-intuit-dome/events/69faa7a82a2c396d995b4255",
-      "view_verified": true,
-      "notes": ""
     },
     {
       "marketplace": "TicketSmarter",
@@ -239,6 +222,23 @@
       "fees": 0.0,
       "total_price": 551.1,
       "url": "https://www.ticketsmarter.com/e/olivia-rodrigo-with-the-last-dinner-party-and-devon-again-tickets-inglewood-1-16-2027-intuit-dome/3369669",
+      "view_verified": true,
+      "notes": ""
+    },
+    {
+      "marketplace": "Gametime",
+      "event_id": "69f3665ed727a91f5c9f1f81",
+      "listing_id": "6b2a2cd653dc08562b826062",
+      "event_name": "Olivia Rodrigo",
+      "event_date": "2027-01-13T19:00:00",
+      "venue": "Intuit Dome",
+      "city": "Inglewood, CA",
+      "section": "T9",
+      "row": "6",
+      "base_price": 481.0,
+      "fees": 74.0,
+      "total_price": 555.0,
+      "url": "https://gametime.co/concert/olivia-rodrigo-tickets/1-13-2027-inglewood-ca-intuit-dome/events/69f3665ed727a91f5c9f1f81",
       "view_verified": true,
       "notes": ""
     }
