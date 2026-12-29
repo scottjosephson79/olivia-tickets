@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-29T12:38:42.706041+00:00",
-  "updated_human": "Dec 29, 5:38 AM MST",
+  "updated_at_utc": "2026-12-29T13:50:13.873483+00:00",
+  "updated_human": "Dec 29, 6:50 AM MST",
   "max_price": 400.0,
   "match_count": 2,
   "cheapest_verified": {
@@ -32,7 +32,7 @@
     {
       "name": "TicketSmarter",
       "shows": 10,
-      "listings": 1030,
+      "listings": 1033,
       "cheapest": 388.58,
       "error": null
     }
@@ -122,23 +122,6 @@
       "url": "https://www.ticketsmarter.com/e/olivia-rodrigo-with-the-last-dinner-party-and-devon-again-tickets-inglewood-1-13-2027-intuit-dome/3369668",
       "view_verified": true,
       "notes": "XFER"
-    },
-    {
-      "marketplace": "TicketSmarter",
-      "event_id": "3369669",
-      "listing_id": "7036807733",
-      "event_name": "Olivia Rodrigo with The Last Dinner Party and Devon Again",
-      "event_date": "2027-01-16T19:00:00",
-      "venue": "Intuit Dome",
-      "city": "Inglewood, CA",
-      "section": "TERR27",
-      "row": "4",
-      "base_price": 500.45,
-      "fees": 0.0,
-      "total_price": 500.45,
-      "url": "https://www.ticketsmarter.com/e/olivia-rodrigo-with-the-last-dinner-party-and-devon-again-tickets-inglewood-1-16-2027-intuit-dome/3369669",
-      "view_verified": true,
-      "notes": ""
     },
     {
       "marketplace": "TicketSmarter",
@@ -241,6 +224,23 @@
       "url": "https://www.ticketsmarter.com/e/olivia-rodrigo-tickets-inglewood-1-24-2027-intuit-dome/3375586",
       "view_verified": true,
       "notes": "XFER"
+    },
+    {
+      "marketplace": "Gametime",
+      "event_id": "69fbfa8a4eac9b352b4edc15",
+      "listing_id": "6ad1e953e85f71f0ff109a45",
+      "event_name": "Olivia Rodrigo",
+      "event_date": "2027-01-25T19:00:00",
+      "venue": "Intuit Dome",
+      "city": "Inglewood, CA",
+      "section": "T8",
+      "row": "9",
+      "base_price": 477.0,
+      "fees": 73.0,
+      "total_price": 550.0,
+      "url": "https://gametime.co/concert/olivia-rodrigo-tickets/1-25-2027-inglewood-ca-intuit-dome/events/69fbfa8a4eac9b352b4edc15",
+      "view_verified": true,
+      "notes": ""
     }
   ]
 }
