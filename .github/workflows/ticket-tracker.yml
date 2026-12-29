@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       max_price:
-        description: "Override max all-in price in USD (leave blank for default 300)"
+        description: "Override max all-in price in USD (leave blank for default 375)"
         required: false
         default: ""
       test_sms:
@@ -38,7 +38,7 @@ jobs:
 
       - name: Run LA ticket scan & update dashboard
         env:
-          MAX_PRICE: ${{ inputs.max_price || secrets.MAX_PRICE || '300' }}
+          MAX_PRICE: ${{ inputs.max_price || secrets.MAX_PRICE || '375' }}
           DISPLAY_TIMEZONE: ${{ secrets.DISPLAY_TIMEZONE || 'America/Los_Angeles' }}
           QUIET_HOURS_ENABLED: ${{ secrets.QUIET_HOURS_ENABLED || 'true' }}
           QUIET_START_HOUR: ${{ secrets.QUIET_START_HOUR || '23' }}
