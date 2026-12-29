@@ -1368,7 +1368,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         "--max-price",
         type=float,
         default=None,
-        help="Max all-in price in USD including fees (default: MAX_PRICE env or 375)",
+        help="Max all-in price in USD including fees (default: MAX_PRICE env or 400)",
     )
     parser.add_argument(
         "--watch",
@@ -1409,7 +1409,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     max_price = (
         args.max_price
         if args.max_price is not None
-        else float(os.environ.get("MAX_PRICE") or "375")
+        else float(os.environ.get("MAX_PRICE") or "400")
     )
     interval = (
         args.interval
