@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-29T14:37:43.451147+00:00",
-  "updated_human": "Dec 29, 7:37 AM MST",
+  "updated_at_utc": "2026-12-29T15:40:27.138905+00:00",
+  "updated_human": "Dec 29, 8:40 AM MST",
   "max_price": 400.0,
   "match_count": 2,
   "cheapest_verified": {
@@ -25,14 +25,14 @@
     {
       "name": "Gametime",
       "shows": 10,
-      "listings": 477,
+      "listings": 474,
       "cheapest": 379.0,
       "error": null
     },
     {
       "name": "TicketSmarter",
       "shows": 10,
-      "listings": 1035,
+      "listings": 1034,
       "cheapest": 388.58,
       "error": null
     }
@@ -201,9 +201,9 @@
       "city": "Inglewood, CA",
       "section": "T23",
       "row": "7",
-      "base_price": 494.3,
-      "fees": 49.43,
-      "total_price": 543.73,
+      "base_price": 488.04,
+      "fees": 48.8,
+      "total_price": 536.84,
       "url": "https://www.ticketsmarter.com/e/olivia-rodrigo-tickets-inglewood-1-25-2027-intuit-dome/3376174",
       "view_verified": true,
       "notes": ""
