@@ -2,10 +2,8 @@ name: Olivia Rodrigo LA Ticket Tracker
 
 on:
   schedule:
-    # Daytime (approx 7 AM - 11 PM PT / 8 AM - 12 AM MT): every 15 minutes
-    - cron: "*/15 15-23,0-6 * * *"
-    # Overnight (approx 11 PM - 7 AM PT): once an hour
-    - cron: "0 7-14 * * *"
+    # Run as frequently as GitHub Actions allows 24/7 (no overnight slowdown)
+    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       max_price:
@@ -40,7 +38,7 @@ jobs:
         env:
           MAX_PRICE: ${{ inputs.max_price || secrets.MAX_PRICE || '400' }}
           DISPLAY_TIMEZONE: ${{ secrets.DISPLAY_TIMEZONE || 'America/Los_Angeles' }}
-          QUIET_HOURS_ENABLED: ${{ secrets.QUIET_HOURS_ENABLED || 'true' }}
+          QUIET_HOURS_ENABLED: ${{ secrets.QUIET_HOURS_ENABLED || 'false' }}
           QUIET_START_HOUR: ${{ secrets.QUIET_START_HOUR || '23' }}
           QUIET_END_HOUR: ${{ secrets.QUIET_END_HOUR || '7' }}
           SMTP_HOST: ${{ secrets.SMTP_HOST || 'smtp.gmail.com' }}
