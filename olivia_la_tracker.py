@@ -362,6 +362,38 @@ def is_side_or_behind_stage_section(venue: str, section: str) -> bool:
     return bool(INTUIT_DOME_SIDE_OR_BEHIND_SECTION_RE.match(sec))
 
 
+# Wheelchair / ADA accessible seating disclosures, notes & row markers (e.g. Row 13W)
+ADA_TEXT_PATTERNS = [
+    re.compile(p, re.IGNORECASE)
+    for p in (
+        r"\bwheelchair\b",
+        r"\bada\b",
+        r"\baccessible\b",
+        r"\bhandicap(?:ped)?\b",
+        r"\bcompanion[\s_-]+seat",
+        r"\bmobility[\s_-]+impaired\b",
+        r"\bw/c\b",
+    )
+]
+ADA_ROW_RE = re.compile(r"^(?:\d+W|WC|W/C|ADA)$", re.IGNORECASE)
+
+
+def is_accessible_seating(
+    disclosures: Sequence[str], notes: str, section: str = "", row: str = ""
+) -> bool:
+    """Exclude wheelchair / ADA accessible seating."""
+    if row and ADA_ROW_RE.match(row.strip()):
+        return True
+    for d in disclosures:
+        d_str = str(d).strip()
+        if d_str.lower() in ("ada", "wc", "wheelchair", "wheelchair_accessible", "accessible"):
+            return True
+        if any(pat.search(d_str) for pat in ADA_TEXT_PATTERNS):
+            return True
+    combined = " ".join(part for part in (notes, section, row) if part)
+    return any(pat.search(combined) for pat in ADA_TEXT_PATTERNS)
+
+
 def is_non_ticket_item(section: str, row: str, notes: str) -> bool:
     combined = " ".join(part for part in (section, row, notes) if part)
     return any(pat.search(combined) for pat in NON_TICKET_PATTERNS)
@@ -464,6 +496,8 @@ class GametimeProvider:
                 if is_obstructed_view(disclosures, notes, section, row):
                     continue
                 if is_side_or_behind_stage_section(str(venue.get("name") or ""), section):
+                    continue
+                if is_accessible_seating(disclosures, notes, section, row):
                     continue
 
                 ev_offers.append(
@@ -576,6 +610,8 @@ class TicketSmarterProvider:
                 if is_obstructed_view([], notes, section, row):
                     continue
                 if is_side_or_behind_stage_section(str(venue.get("name") or ""), section):
+                    continue
+                if is_accessible_seating([], notes, section, row):
                     continue
 
                 ev_offers.append(
@@ -1222,7 +1258,7 @@ def write_dashboard(
 
     <footer>
       <div>Live feeds: {" · ".join(prov_items)}</div>
-      <div style="margin-top:4px;">Filters: 1 ticket purchasable · fees included · obstructed, limited, side-stage (T11–T12, T22–T23, M12, M22) &amp; behind-stage sections excluded · parking passes excluded.</div>
+      <div style="margin-top:4px;">Filters: 1 standard ticket purchasable · fees included · obstructed, limited, side-stage (T11–T12, T22–T23, M12, M22), behind-stage, wheelchair/ADA &amp; parking excluded.</div>
     </footer>
   </div>
 </body>

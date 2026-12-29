@@ -10,6 +10,7 @@ from olivia_la_tracker import (
     AlertState,
     TicketOffer,
     format_sms_body,
+    is_accessible_seating,
     is_in_quiet_hours,
     is_la_event,
     is_non_ticket_item,
@@ -56,6 +57,15 @@ class TrackerTests(unittest.TestCase):
                      "T28", "T29", "T30", "T31", "T32", "TERR04", "TERR25", "TERRACE 9", "TERRACE T3",
                      "C8", "C9", "C10", "C24", "C25", "M1", "M2", "M28", "FLOOR", "GA FLOOR", "S8B", "HL9E"):
             self.assertFalse(is_side_or_behind_stage_section("Intuit Dome", good), f"Should keep {good}")
+
+    def test_accessible_seating_exclusion(self):
+        self.assertTrue(is_accessible_seating([], "Wheelchair Accessible", "TERR25", "13W"))
+        self.assertTrue(is_accessible_seating([], "", "T25", "13W"))
+        self.assertTrue(is_accessible_seating(["wheelchair_accessible"], "", "T10", "5"))
+        self.assertTrue(is_accessible_seating([], "ADA companion seat", "T8", "12"))
+        self.assertTrue(is_accessible_seating([], "", "T6", "WC"))
+        self.assertFalse(is_accessible_seating([], "XFER", "T5", "9"))
+        self.assertFalse(is_accessible_seating([], "", "FLOOR", "W"))
 
     def test_non_ticket_exclusion(self):
         self.assertTrue(is_non_ticket_item("619 South Prairie Avenue", "GA", "Over a 15-minute walk to the venue"))
