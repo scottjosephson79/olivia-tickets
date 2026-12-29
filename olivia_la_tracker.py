@@ -344,6 +344,24 @@ def is_obstructed_view(disclosures: Sequence[str], notes: str, section: str = ""
     return any(pat.search(combined) for pat in OBSTRUCTED_TEXT_PATTERNS)
 
 
+# Intuit Dome side-stage & behind-stage sections (numbers 11-23 on the arena arc:
+# T11/T12, T22/T23, M12/M22, S11/S12/S22/S23, HL11-HL23, W14-W20, TW13-TW21).
+INTUIT_DOME_SIDE_OR_BEHIND_SECTION_RE = re.compile(
+    r"^(?:T|TERR|TERRACE|TW|W|WALL|M|MAIN|S|SUITE|HL|HALO[\s_-]*LOFT)?\s*(?:T)?0?(1[1-9]|2[0-3])[A-Z]?$",
+    re.IGNORECASE,
+)
+
+
+def is_side_or_behind_stage_section(venue: str, section: str) -> bool:
+    """Exclude Intuit Dome side-stage and behind-stage sections even if seller omits limited_view."""
+    if "intuit" not in (venue or "").lower():
+        return False
+    sec = re.sub(r"\s+", " ", (section or "").strip())
+    if not sec:
+        return False
+    return bool(INTUIT_DOME_SIDE_OR_BEHIND_SECTION_RE.match(sec))
+
+
 def is_non_ticket_item(section: str, row: str, notes: str) -> bool:
     combined = " ".join(part for part in (section, row, notes) if part)
     return any(pat.search(combined) for pat in NON_TICKET_PATTERNS)
@@ -444,6 +462,8 @@ class GametimeProvider:
                 if is_non_ticket_item(section, row, notes):
                     continue
                 if is_obstructed_view(disclosures, notes, section, row):
+                    continue
+                if is_side_or_behind_stage_section(str(venue.get("name") or ""), section):
                     continue
 
                 ev_offers.append(
@@ -554,6 +574,8 @@ class TicketSmarterProvider:
                 if is_non_ticket_item(section, row, notes):
                     continue
                 if is_obstructed_view([], notes, section, row):
+                    continue
+                if is_side_or_behind_stage_section(str(venue.get("name") or ""), section):
                     continue
 
                 ev_offers.append(
@@ -1200,7 +1222,7 @@ def write_dashboard(
 
     <footer>
       <div>Live feeds: {" · ".join(prov_items)}</div>
-      <div style="margin-top:4px;">Filters: 1 ticket purchasable · fees included · obstructed, limited, side &amp; rear-stage views excluded · parking passes excluded.</div>
+      <div style="margin-top:4px;">Filters: 1 ticket purchasable · fees included · obstructed, limited, side-stage (T11–T12, T22–T23, M12, M22) &amp; behind-stage sections excluded · parking passes excluded.</div>
     </footer>
   </div>
 </body>

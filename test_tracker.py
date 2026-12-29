@@ -15,6 +15,7 @@ from olivia_la_tracker import (
     is_non_ticket_item,
     is_obstructed_view,
     is_olivia_rodrigo_concert,
+    is_side_or_behind_stage_section,
     write_dashboard,
 )
 
@@ -42,6 +43,19 @@ class TrackerTests(unittest.TestCase):
         self.assertTrue(is_obstructed_view([], "limited view - Partial Suite"))
         self.assertFalse(is_obstructed_view([], "XFER Mobile Transfer"))
         self.assertFalse(is_obstructed_view(["club_access"], "Aisle seat"))
+
+    def test_intuit_dome_side_stage_section_exclusion(self):
+        # Side-stage and behind-stage sections at Intuit Dome (11-23) must be excluded
+        for bad in ("T11", "T12", "T 12", "T22", "T23", "TERR11", "TERR12", "TERR22", "TERR23",
+                    "TERRACE 12", "TERRACE T22", "M12", "M22", "MAIN12", "MAIN22",
+                    "S11A", "S12B", "S22A", "S23B", "HL22B", "W14", "TW15", "12B", "23D"):
+            self.assertTrue(is_side_or_behind_stage_section("Intuit Dome", bad), f"Should exclude {bad}")
+
+        # Straight-on / good angled sections (1-10, 24-32, Floor/GA) must be kept
+        for good in ("T1", "T2", "T3", "T6", "T7", "T8", "T9", "T10", "T24", "T25", "T26", "T27",
+                     "T28", "T29", "T30", "T31", "T32", "TERR04", "TERR25", "TERRACE 9", "TERRACE T3",
+                     "C8", "C9", "C10", "C24", "C25", "M1", "M2", "M28", "FLOOR", "GA FLOOR", "S8B", "HL9E"):
+            self.assertFalse(is_side_or_behind_stage_section("Intuit Dome", good), f"Should keep {good}")
 
     def test_non_ticket_exclusion(self):
         self.assertTrue(is_non_ticket_item("619 South Prairie Avenue", "GA", "Over a 15-minute walk to the venue"))
