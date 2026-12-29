@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-29T10:40:10.515031+00:00",
-  "updated_human": "Dec 29, 3:40 AM MST",
+  "updated_at_utc": "2026-12-29T11:36:14.474275+00:00",
+  "updated_human": "Dec 29, 4:36 AM MST",
   "max_price": 400.0,
   "match_count": 2,
   "cheapest_verified": {
@@ -32,7 +32,7 @@
     {
       "name": "TicketSmarter",
       "shows": 10,
-      "listings": 812,
+      "listings": 876,
       "cheapest": 388.58,
       "error": null
     }
@@ -175,6 +175,23 @@
       "notes": ""
     },
     {
+      "marketplace": "TicketSmarter",
+      "event_id": "3376174",
+      "listing_id": "7094147701",
+      "event_name": "Olivia Rodrigo",
+      "event_date": "2027-01-25T19:00:00",
+      "venue": "Intuit Dome",
+      "city": "Inglewood, CA",
+      "section": "T23",
+      "row": "7",
+      "base_price": 494.3,
+      "fees": 49.43,
+      "total_price": 543.73,
+      "url": "https://www.ticketsmarter.com/e/olivia-rodrigo-tickets-inglewood-1-25-2027-intuit-dome/3376174",
+      "view_verified": true,
+      "notes": ""
+    },
+    {
       "marketplace": "Gametime",
       "event_id": "69faa7a82a2c396d995b4255",
       "listing_id": "6ad1e95ce85f71f0ff11e242",
@@ -222,23 +239,6 @@
       "fees": 73.0,
       "total_price": 552.0,
       "url": "https://gametime.co/concert/olivia-rodrigo-tickets/1-24-2027-inglewood-ca-intuit-dome/events/69faf0662ad987d418f48434",
-      "view_verified": true,
-      "notes": ""
-    },
-    {
-      "marketplace": "Gametime",
-      "event_id": "69f3665ed727a91f5c9f1f81",
-      "listing_id": "6b2a2cd653dc08562b826062",
-      "event_name": "Olivia Rodrigo",
-      "event_date": "2027-01-13T19:00:00",
-      "venue": "Intuit Dome",
-      "city": "Inglewood, CA",
-      "section": "T9",
-      "row": "6",
-      "base_price": 481.0,
-      "fees": 74.0,
-      "total_price": 555.0,
-      "url": "https://gametime.co/concert/olivia-rodrigo-tickets/1-13-2027-inglewood-ca-intuit-dome/events/69f3665ed727a91f5c9f1f81",
       "view_verified": true,
       "notes": ""
     }
