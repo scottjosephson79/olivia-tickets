@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-29T20:56:36.168667+00:00",
-  "updated_human": "Dec 29, 1:56 PM MST",
+  "updated_at_utc": "2026-12-29T21:39:21.586435+00:00",
+  "updated_human": "Dec 29, 2:39 PM MST",
   "max_price": 400.0,
   "match_count": 0,
   "cheapest_verified": {
@@ -25,14 +25,14 @@
     {
       "name": "Gametime",
       "shows": 10,
-      "listings": 402,
+      "listings": 401,
       "cheapest": 519.0,
       "error": null
     },
     {
       "name": "TicketSmarter",
       "shows": 10,
-      "listings": 891,
+      "listings": 892,
       "cheapest": 546.03,
       "error": null
     }
@@ -175,6 +175,23 @@
       "notes": ""
     },
     {
+      "marketplace": "TicketSmarter",
+      "event_id": "3376175",
+      "listing_id": "6848542257",
+      "event_name": "Olivia Rodrigo",
+      "event_date": "2027-01-28T19:00:00",
+      "venue": "Intuit Dome",
+      "city": "Inglewood, CA",
+      "section": "TERR07",
+      "row": "13",
+      "base_price": 573.05,
+      "fees": 0.0,
+      "total_price": 573.05,
+      "url": "https://www.ticketsmarter.com/e/olivia-rodrigo-tickets-inglewood-1-28-2027-intuit-dome/3376175",
+      "view_verified": true,
+      "notes": "Wallet XFER"
+    },
+    {
       "marketplace": "Gametime",
       "event_id": "69faf0662ad987d418f48434",
       "listing_id": "6afe5a330f153c999cf2a268",
@@ -218,23 +235,6 @@
       "city": "Inglewood, CA",
       "section": "T26",
       "row": "9",
-      "base_price": 511.0,
-      "fees": 77.0,
-      "total_price": 588.0,
-      "url": "https://gametime.co/concert/olivia-rodrigo-tickets/1-25-2027-inglewood-ca-intuit-dome/events/69fbfa8a4eac9b352b4edc15",
-      "view_verified": true,
-      "notes": ""
-    },
-    {
-      "marketplace": "Gametime",
-      "event_id": "69fbfa8a4eac9b352b4edc15",
-      "listing_id": "6b2ae869ef2857401c1d9e3f",
-      "event_name": "Olivia Rodrigo",
-      "event_date": "2027-01-25T19:00:00",
-      "venue": "Intuit Dome",
-      "city": "Inglewood, CA",
-      "section": "T4",
-      "row": "12",
       "base_price": 511.0,
       "fees": 77.0,
       "total_price": 588.0,
