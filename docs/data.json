@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-30T10:21:58.500482+00:00",
-  "updated_human": "Dec 30, 3:21 AM MST",
+  "updated_at_utc": "2026-12-30T11:09:38.675248+00:00",
+  "updated_human": "Dec 30, 4:09 AM MST",
   "max_price": 400.0,
   "match_count": 0,
   "cheapest_verified": {
@@ -25,14 +25,14 @@
     {
       "name": "Gametime",
       "shows": 10,
-      "listings": 401,
+      "listings": 400,
       "cheapest": 519.0,
       "error": null
     },
     {
       "name": "TicketSmarter",
       "shows": 10,
-      "listings": 912,
+      "listings": 906,
       "cheapest": 546.03,
       "error": null
     }
