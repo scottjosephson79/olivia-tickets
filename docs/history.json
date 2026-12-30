@@ -526,5 +526,11 @@
     "price": 514.0,
     "date": "2027-01-25",
     "marketplace": "Gametime"
+  },
+  {
+    "ts": "2026-12-30T22:43:00.962164+00:00",
+    "price": 514.0,
+    "date": "2027-01-25",
+    "marketplace": "Gametime"
   }
 ]
