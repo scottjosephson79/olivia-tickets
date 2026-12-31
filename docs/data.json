@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-30T23:57:35.196409+00:00",
-  "updated_human": "Dec 30, 4:57 PM MST",
+  "updated_at_utc": "2026-12-31T00:54:54.211496+00:00",
+  "updated_human": "Dec 30, 5:54 PM MST",
   "max_price": 400.0,
   "match_count": 0,
   "cheapest_verified": {
@@ -32,7 +32,7 @@
     {
       "name": "TicketSmarter",
       "shows": 10,
-      "listings": 939,
+      "listings": 941,
       "cheapest": 540.47,
       "error": null
     }
@@ -167,9 +167,9 @@
       "city": "Inglewood, CA",
       "section": "T2",
       "row": "4",
-      "base_price": 495.0,
-      "fees": 76.0,
-      "total_price": 571.0,
+      "base_price": 494.0,
+      "fees": 75.0,
+      "total_price": 569.0,
       "url": "https://gametime.co/concert/olivia-rodrigo-tickets/1-29-2027-inglewood-ca-intuit-dome/events/69fde28dd403fe8666eee360",
       "view_verified": true,
       "notes": ""
