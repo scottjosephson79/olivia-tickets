@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-31T22:41:05.252955+00:00",
-  "updated_human": "Dec 31, 3:41 PM MST",
+  "updated_at_utc": "2026-12-31T23:19:02.808272+00:00",
+  "updated_human": "Dec 31, 4:19 PM MST",
   "max_price": 400.0,
   "match_count": 0,
   "cheapest_verified": {
@@ -25,14 +25,14 @@
     {
       "name": "Gametime",
       "shows": 10,
-      "listings": 411,
+      "listings": 408,
       "cheapest": 493.0,
       "error": null
     },
     {
       "name": "TicketSmarter",
       "shows": 10,
-      "listings": 917,
+      "listings": 913,
       "cheapest": 509.26,
       "error": null
     }
@@ -142,6 +142,23 @@
     },
     {
       "marketplace": "Gametime",
+      "event_id": "69faa7a82a2c396d995b4255",
+      "listing_id": "6b36dbf259a1209c87c05fa8",
+      "event_name": "Olivia Rodrigo",
+      "event_date": "2027-01-20T19:00:00",
+      "venue": "Intuit Dome",
+      "city": "Inglewood, CA",
+      "section": "T3",
+      "row": "12",
+      "base_price": 476.0,
+      "fees": 72.0,
+      "total_price": 548.0,
+      "url": "https://gametime.co/concert/olivia-rodrigo-tickets/1-20-2027-inglewood-ca-intuit-dome/events/69faa7a82a2c396d995b4255",
+      "view_verified": true,
+      "notes": ""
+    },
+    {
+      "marketplace": "Gametime",
       "event_id": "69fbfa8a4eac9b352b4edc15",
       "listing_id": "6ad1e953e85f71f0ff109a45",
       "event_name": "Olivia Rodrigo",
@@ -224,23 +241,6 @@
       "url": "https://gametime.co/concert/olivia-rodrigo-tickets/1-21-2027-inglewood-ca-intuit-dome/events/69faa7a968d09b14ce98187b",
       "view_verified": true,
       "notes": ""
-    },
-    {
-      "marketplace": "TicketSmarter",
-      "event_id": "3376175",
-      "listing_id": "6848542257",
-      "event_name": "Olivia Rodrigo",
-      "event_date": "2027-01-28T19:00:00",
-      "venue": "Intuit Dome",
-      "city": "Inglewood, CA",
-      "section": "TERR07",
-      "row": "13",
-      "base_price": 573.05,
-      "fees": 0.0,
-      "total_price": 573.05,
-      "url": "https://www.ticketsmarter.com/e/olivia-rodrigo-tickets-inglewood-1-28-2027-intuit-dome/3376175",
-      "view_verified": true,
-      "notes": "Wallet XFER"
     }
   ]
 }
