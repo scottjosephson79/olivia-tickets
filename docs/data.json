@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-31T19:13:34.209194+00:00",
-  "updated_human": "Dec 31, 12:13 PM MST",
+  "updated_at_utc": "2026-12-31T19:57:55.984011+00:00",
+  "updated_human": "Dec 31, 12:57 PM MST",
   "max_price": 400.0,
   "match_count": 0,
   "cheapest_verified": {
@@ -32,8 +32,8 @@
     {
       "name": "TicketSmarter",
       "shows": 10,
-      "listings": 929,
-      "cheapest": 497.43,
+      "listings": 927,
+      "cheapest": 509.26,
       "error": null
     }
   ],
@@ -57,18 +57,18 @@
     },
     {
       "marketplace": "TicketSmarter",
-      "event_id": "3376202",
-      "listing_id": "7101400915",
-      "event_name": "Olivia Rodrigo",
-      "event_date": "2027-01-29T19:00:00",
+      "event_id": "3369670",
+      "listing_id": "7105189995",
+      "event_name": "Olivia Rodrigo with The Last Dinner Party and Devon Again",
+      "event_date": "2027-01-17T19:00:00",
       "venue": "Intuit Dome",
       "city": "Inglewood, CA",
-      "section": "T2",
-      "row": "4",
-      "base_price": 497.43,
+      "section": "T3",
+      "row": "5",
+      "base_price": 509.26,
       "fees": 0.0,
-      "total_price": 497.43,
-      "url": "https://www.ticketsmarter.com/e/olivia-rodrigo-tickets-inglewood-1-29-2027-intuit-dome/3376202",
+      "total_price": 509.26,
+      "url": "https://www.ticketsmarter.com/e/olivia-rodrigo-with-the-last-dinner-party-and-devon-again-tickets-inglewood-1-17-2027-intuit-dome/3369670",
       "view_verified": true,
       "notes": "XFER"
     },
@@ -226,21 +226,21 @@
       "notes": ""
     },
     {
-      "marketplace": "TicketSmarter",
-      "event_id": "3376175",
-      "listing_id": "6848542257",
+      "marketplace": "Gametime",
+      "event_id": "69faa7a968d09b14ce98187b",
+      "listing_id": "6b36af33b9d2c012ca6e0a2e",
       "event_name": "Olivia Rodrigo",
-      "event_date": "2027-01-28T19:00:00",
+      "event_date": "2027-01-21T19:00:00",
       "venue": "Intuit Dome",
       "city": "Inglewood, CA",
-      "section": "TERR07",
-      "row": "13",
-      "base_price": 573.05,
-      "fees": 0.0,
-      "total_price": 573.05,
-      "url": "https://www.ticketsmarter.com/e/olivia-rodrigo-tickets-inglewood-1-28-2027-intuit-dome/3376175",
+      "section": "T32",
+      "row": "7",
+      "base_price": 495.0,
+      "fees": 75.0,
+      "total_price": 570.0,
+      "url": "https://gametime.co/concert/olivia-rodrigo-tickets/1-21-2027-inglewood-ca-intuit-dome/events/69faa7a968d09b14ce98187b",
       "view_verified": true,
-      "notes": "Wallet XFER"
+      "notes": ""
     }
   ]
 }
