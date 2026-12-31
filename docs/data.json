@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-31T19:57:55.984011+00:00",
-  "updated_human": "Dec 31, 12:57 PM MST",
+  "updated_at_utc": "2026-12-31T20:40:02.623806+00:00",
+  "updated_human": "Dec 31, 1:40 PM MST",
   "max_price": 400.0,
   "match_count": 0,
   "cheapest_verified": {
@@ -25,14 +25,14 @@
     {
       "name": "Gametime",
       "shows": 10,
-      "listings": 410,
+      "listings": 409,
       "cheapest": 493.0,
       "error": null
     },
     {
       "name": "TicketSmarter",
       "shows": 10,
-      "listings": 927,
+      "listings": 926,
       "cheapest": 509.26,
       "error": null
     }
@@ -158,23 +158,6 @@
       "notes": ""
     },
     {
-      "marketplace": "Gametime",
-      "event_id": "69fde28dd403fe8666eee360",
-      "listing_id": "6b358ee7079a5a756fb31777",
-      "event_name": "Olivia Rodrigo",
-      "event_date": "2027-01-29T19:00:00",
-      "venue": "Intuit Dome",
-      "city": "Inglewood, CA",
-      "section": "T2",
-      "row": "4",
-      "base_price": 479.0,
-      "fees": 72.0,
-      "total_price": 551.0,
-      "url": "https://gametime.co/concert/olivia-rodrigo-tickets/1-29-2027-inglewood-ca-intuit-dome/events/69fde28dd403fe8666eee360",
-      "view_verified": true,
-      "notes": ""
-    },
-    {
       "marketplace": "TicketSmarter",
       "event_id": "3369669",
       "listing_id": "7036807733",
@@ -241,6 +224,23 @@
       "url": "https://gametime.co/concert/olivia-rodrigo-tickets/1-21-2027-inglewood-ca-intuit-dome/events/69faa7a968d09b14ce98187b",
       "view_verified": true,
       "notes": ""
+    },
+    {
+      "marketplace": "TicketSmarter",
+      "event_id": "3376175",
+      "listing_id": "6848542257",
+      "event_name": "Olivia Rodrigo",
+      "event_date": "2027-01-28T19:00:00",
+      "venue": "Intuit Dome",
+      "city": "Inglewood, CA",
+      "section": "TERR07",
+      "row": "13",
+      "base_price": 573.05,
+      "fees": 0.0,
+      "total_price": 573.05,
+      "url": "https://www.ticketsmarter.com/e/olivia-rodrigo-tickets-inglewood-1-28-2027-intuit-dome/3376175",
+      "view_verified": true,
+      "notes": "Wallet XFER"
     }
   ]
 }
