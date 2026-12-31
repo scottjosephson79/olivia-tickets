@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-31T06:36:01.779443+00:00",
-  "updated_human": "Dec 30, 11:36 PM MST",
+  "updated_at_utc": "2026-12-31T07:52:54.952252+00:00",
+  "updated_human": "Dec 31, 12:52 AM MST",
   "max_price": 400.0,
   "match_count": 0,
   "cheapest_verified": {
@@ -32,7 +32,7 @@
     {
       "name": "TicketSmarter",
       "shows": 10,
-      "listings": 935,
+      "listings": 937,
       "cheapest": 497.43,
       "error": null
     }
