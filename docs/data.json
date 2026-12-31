@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-31T08:47:16.628563+00:00",
-  "updated_human": "Dec 31, 1:47 AM MST",
+  "updated_at_utc": "2026-12-31T09:38:20.484491+00:00",
+  "updated_human": "Dec 31, 2:38 AM MST",
   "max_price": 400.0,
   "match_count": 0,
   "cheapest_verified": {
@@ -32,7 +32,7 @@
     {
       "name": "TicketSmarter",
       "shows": 10,
-      "listings": 936,
+      "listings": 932,
       "cheapest": 497.43,
       "error": null
     }
@@ -210,23 +210,6 @@
     },
     {
       "marketplace": "Gametime",
-      "event_id": "69fde28dd403fe8666eee360",
-      "listing_id": "6b35913e93ceb4e0063cfb77",
-      "event_name": "Olivia Rodrigo",
-      "event_date": "2027-01-29T19:00:00",
-      "venue": "Intuit Dome",
-      "city": "Inglewood, CA",
-      "section": "T24",
-      "row": "2",
-      "base_price": 494.0,
-      "fees": 75.0,
-      "total_price": 569.0,
-      "url": "https://gametime.co/concert/olivia-rodrigo-tickets/1-29-2027-inglewood-ca-intuit-dome/events/69fde28dd403fe8666eee360",
-      "view_verified": true,
-      "notes": ""
-    },
-    {
-      "marketplace": "Gametime",
       "event_id": "69f3665ed727a91f5c9f1f81",
       "listing_id": "6a860e0b45d8ab1aef28e6c1",
       "event_name": "Olivia Rodrigo",
@@ -241,6 +224,23 @@
       "url": "https://gametime.co/concert/olivia-rodrigo-tickets/1-13-2027-inglewood-ca-intuit-dome/events/69f3665ed727a91f5c9f1f81",
       "view_verified": true,
       "notes": ""
+    },
+    {
+      "marketplace": "TicketSmarter",
+      "event_id": "3376175",
+      "listing_id": "6848542257",
+      "event_name": "Olivia Rodrigo",
+      "event_date": "2027-01-28T19:00:00",
+      "venue": "Intuit Dome",
+      "city": "Inglewood, CA",
+      "section": "TERR07",
+      "row": "13",
+      "base_price": 573.05,
+      "fees": 0.0,
+      "total_price": 573.05,
+      "url": "https://www.ticketsmarter.com/e/olivia-rodrigo-tickets-inglewood-1-28-2027-intuit-dome/3376175",
+      "view_verified": true,
+      "notes": "Wallet XFER"
     }
   ]
 }
