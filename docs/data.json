@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-31T15:58:11.422364+00:00",
-  "updated_human": "Dec 31, 8:58 AM MST",
+  "updated_at_utc": "2026-12-31T16:48:14.161303+00:00",
+  "updated_human": "Dec 31, 9:48 AM MST",
   "max_price": 400.0,
   "match_count": 0,
   "cheapest_verified": {
@@ -25,14 +25,14 @@
     {
       "name": "Gametime",
       "shows": 10,
-      "listings": 410,
+      "listings": 412,
       "cheapest": 493.0,
       "error": null
     },
     {
       "name": "TicketSmarter",
       "shows": 10,
-      "listings": 940,
+      "listings": 939,
       "cheapest": 497.43,
       "error": null
     }
@@ -88,6 +88,23 @@
       "url": "https://www.ticketsmarter.com/e/olivia-rodrigo-tickets-inglewood-1-25-2027-intuit-dome/3376174",
       "view_verified": true,
       "notes": "XFER"
+    },
+    {
+      "marketplace": "Gametime",
+      "event_id": "69f3665ed727a91f5c9f1f81",
+      "listing_id": "6a860e0b45d8ab1aef28e6c1",
+      "event_name": "Olivia Rodrigo",
+      "event_date": "2027-01-13T19:00:00",
+      "venue": "Intuit Dome",
+      "city": "Inglewood, CA",
+      "section": "T8",
+      "row": "1",
+      "base_price": 469.0,
+      "fees": 72.0,
+      "total_price": 541.0,
+      "url": "https://gametime.co/concert/olivia-rodrigo-tickets/1-13-2027-inglewood-ca-intuit-dome/events/69f3665ed727a91f5c9f1f81",
+      "view_verified": true,
+      "notes": ""
     },
     {
       "marketplace": "Gametime",
@@ -205,23 +222,6 @@
       "fees": 51.28,
       "total_price": 564.03,
       "url": "https://www.ticketsmarter.com/e/olivia-rodrigo-tickets-inglewood-1-25-2027-intuit-dome/3376174",
-      "view_verified": true,
-      "notes": ""
-    },
-    {
-      "marketplace": "Gametime",
-      "event_id": "69f3665ed727a91f5c9f1f81",
-      "listing_id": "6a860e0b45d8ab1aef28e6c1",
-      "event_name": "Olivia Rodrigo",
-      "event_date": "2027-01-13T19:00:00",
-      "venue": "Intuit Dome",
-      "city": "Inglewood, CA",
-      "section": "T8",
-      "row": "1",
-      "base_price": 498.0,
-      "fees": 75.0,
-      "total_price": 573.0,
-      "url": "https://gametime.co/concert/olivia-rodrigo-tickets/1-13-2027-inglewood-ca-intuit-dome/events/69f3665ed727a91f5c9f1f81",
       "view_verified": true,
       "notes": ""
     },
