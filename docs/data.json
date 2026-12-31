@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-31T00:54:54.211496+00:00",
-  "updated_human": "Dec 30, 5:54 PM MST",
+  "updated_at_utc": "2026-12-31T01:54:49.681798+00:00",
+  "updated_human": "Dec 30, 6:54 PM MST",
   "max_price": 400.0,
   "match_count": 0,
   "cheapest_verified": {
@@ -25,7 +25,7 @@
     {
       "name": "Gametime",
       "shows": 10,
-      "listings": 409,
+      "listings": 411,
       "cheapest": 514.0,
       "error": null
     },
@@ -58,7 +58,7 @@
     {
       "marketplace": "TicketSmarter",
       "event_id": "3376174",
-      "listing_id": "7096769272",
+      "listing_id": "7101992014",
       "event_name": "Olivia Rodrigo",
       "event_date": "2027-01-25T19:00:00",
       "venue": "Intuit Dome",
