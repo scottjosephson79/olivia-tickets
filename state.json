@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T14:37:44.563335+00:00",
+  "updated_at": "2027-01-01T18:53:33.841575+00:00",
   "alerted": {
     "Gametime:69fbfa8a4eac9b352b4edc15:6ad1e96de85f71f0ff144fac": {
       "ts": 1798555064.5633192,
@@ -15,6 +15,14 @@
       "event_date": "2027-01-25T19:00:00",
       "section": "TERR23",
       "row": "6",
+      "marketplace": "TicketSmarter"
+    },
+    "TicketSmarter:3375586:7108427140": {
+      "ts": 1798829613.8415601,
+      "total_price": 340.81,
+      "event_date": "2027-01-24T19:00:00",
+      "section": "TERR07",
+      "row": "14",
       "marketplace": "TicketSmarter"
     }
   }
