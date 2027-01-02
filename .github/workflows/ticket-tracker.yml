@@ -10,6 +10,10 @@ on:
         description: "Override max all-in price in USD (leave blank for default 400)"
         required: false
         default: ""
+      max_terrace_row:
+        description: "Override max Terrace row (default 13 to exclude Row 14; 0 disables cap)"
+        required: false
+        default: ""
       test_sms:
         description: "Send a test SMS instead of scanning (true/false)"
         required: false
@@ -37,6 +41,7 @@ jobs:
       - name: Run LA ticket scan & update dashboard
         env:
           MAX_PRICE: ${{ inputs.max_price || secrets.MAX_PRICE || '400' }}
+          MAX_TERRACE_ROW: ${{ inputs.max_terrace_row || secrets.MAX_TERRACE_ROW || '13' }}
           DISPLAY_TIMEZONE: ${{ secrets.DISPLAY_TIMEZONE || 'America/Los_Angeles' }}
           QUIET_HOURS_ENABLED: ${{ secrets.QUIET_HOURS_ENABLED || 'false' }}
           QUIET_START_HOUR: ${{ secrets.QUIET_START_HOUR || '23' }}

@@ -9,6 +9,7 @@ from pathlib import Path
 from olivia_la_tracker import (
     AlertState,
     TicketOffer,
+    exceeds_max_terrace_row,
     format_sms_body,
     is_accessible_seating,
     is_in_quiet_hours,
@@ -66,6 +67,24 @@ class TrackerTests(unittest.TestCase):
         self.assertTrue(is_accessible_seating([], "", "T6", "WC"))
         self.assertFalse(is_accessible_seating([], "XFER", "T5", "9"))
         self.assertFalse(is_accessible_seating([], "", "FLOOR", "W"))
+
+    def test_terrace_row_cap(self):
+        # Row 14 in Terrace sections excluded when cap=13
+        self.assertTrue(exceeds_max_terrace_row("T7", "14", 13))
+        self.assertTrue(exceeds_max_terrace_row("TERR07", "14", 13))
+        self.assertTrue(exceeds_max_terrace_row("TERRACE 9", "14", 13))
+        self.assertTrue(exceeds_max_terrace_row("TERRACE T3", "15", 13))
+        # Row 13 and lower kept
+        self.assertFalse(exceeds_max_terrace_row("T7", "13", 13))
+        self.assertFalse(exceeds_max_terrace_row("TERR27", "4", 13))
+        self.assertFalse(exceeds_max_terrace_row("T8", "6", 13))
+        # Lower Bowl / Club / Floor never excluded by Terrace cap
+        self.assertFalse(exceeds_max_terrace_row("M2", "18", 13))
+        self.assertFalse(exceeds_max_terrace_row("MAIN04", "22", 13))
+        self.assertFalse(exceeds_max_terrace_row("C9", "16", 13))
+        self.assertFalse(exceeds_max_terrace_row("FLOOR", "GA", 13))
+        # Cap=0 disables row cap
+        self.assertFalse(exceeds_max_terrace_row("T7", "14", 0))
 
     def test_non_ticket_exclusion(self):
         self.assertTrue(is_non_ticket_item("619 South Prairie Avenue", "GA", "Over a 15-minute walk to the venue"))
@@ -155,6 +174,7 @@ class TrackerTests(unittest.TestCase):
             )
             html_text = html_path.read_text(encoding="utf-8")
             self.assertIn("$290.00", html_text)
+            self.assertIn("Sec T23 R6", html_text)
             self.assertIn("Ticketmaster", html_text)
             self.assertIn("CashorTrade", html_text)
             data = json.loads((out / "data.json").read_text(encoding="utf-8"))

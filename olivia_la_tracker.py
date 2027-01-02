@@ -394,6 +394,23 @@ def is_accessible_seating(
     return any(pat.search(combined) for pat in ADA_TEXT_PATTERNS)
 
 
+TERRACE_SECTION_RE = re.compile(r"^(?:T|TERR|TERRACE)\s*(?:T)?0?\d+[A-Z]?$", re.IGNORECASE)
+ROW_NUM_RE = re.compile(r"^(\d+)")
+
+
+def exceeds_max_terrace_row(section: str, row: str, max_terrace_row: Optional[int]) -> bool:
+    """Return True if a Terrace section's row exceeds max_terrace_row (never filters Lower Bowl/Club/Floor)."""
+    if not max_terrace_row or max_terrace_row <= 0:
+        return False
+    sec = re.sub(r"\s+", " ", (section or "").strip())
+    if not TERRACE_SECTION_RE.match(sec):
+        return False
+    m = ROW_NUM_RE.match((row or "").strip())
+    if not m:
+        return False
+    return int(m.group(1)) > max_terrace_row
+
+
 def is_non_ticket_item(section: str, row: str, notes: str) -> bool:
     combined = " ".join(part for part in (section, row, notes) if part)
     return any(pat.search(combined) for pat in NON_TICKET_PATTERNS)
@@ -844,6 +861,7 @@ def write_dashboard(
     provider_stats: Sequence[Dict],
     max_price: float,
     tz_name: str,
+    max_terrace_row: Optional[int] = 13,
 ) -> Path:
     """Generate mobile-friendly docs/index.html, docs/data.json, and docs/history.json."""
     dashboard_dir.mkdir(parents=True, exist_ok=True)
@@ -902,6 +920,7 @@ def write_dashboard(
         "updated_at_utc": updated_iso,
         "updated_human": updated_human,
         "max_price": max_price,
+        "max_terrace_row": max_terrace_row,
         "match_count": len(matches),
         "cheapest_verified": dataclasses.asdict(cheapest_overall) if cheapest_overall else None,
         "lowest_seen": lowest_seen,
@@ -980,10 +999,11 @@ def write_dashboard(
             o = mkts.get(mname)
             if o is not None:
                 vtag = "" if o.view_verified else "*"
+                row_tag = f" R{o.row}" if o.row and o.row != "-" else ""
                 pills.append(
                     f'<a class="pill" href="{_esc(o.url)}" target="_blank" rel="noopener">'
                     f"{_esc(mname)}: <strong>${o.total_price:.0f}</strong>{vtag} "
-                    f'<span class="pill-sub">Sec {_esc(o.section)}</span></a>'
+                    f'<span class="pill-sub">Sec {_esc(o.section)}{_esc(row_tag)}</span></a>'
                 )
         tm_url = TICKETMASTER_LA_URLS.get(dkey)
         if tm_url:
@@ -1011,7 +1031,11 @@ def write_dashboard(
         status = f"{ps['listings']} singles" if not ps.get("error") else f"error: {ps['error']}"
         prov_items.append(f"{_esc(ps['name'])} ({_esc(status)})")
     lowest_str = f" · 24h+ low: ${lowest_seen:.2f}" if lowest_seen is not None else ""
-    sms_badge = "SMS alerts active" if sms_is_configured() else "SMS secrets not set yet"
+    sms_badge = "Alerts active" if sms_is_configured() else "Alert secrets not set yet"
+    row_pill = f" · ≤R{max_terrace_row}" if max_terrace_row and max_terrace_row > 0 else ""
+    row_filter_note = (
+        f" · Terrace Row ≤ {max_terrace_row}" if max_terrace_row and max_terrace_row > 0 else ""
+    )
 
     html_doc = f"""<!doctype html>
 <html lang="en">
@@ -1233,7 +1257,7 @@ def write_dashboard(
         <h1>💜 Olivia Rodrigo · LA (Intuit Dome)</h1>
         <div class="meta">Updated {_esc(updated_human)}{_esc(lowest_str)} · {_esc(sms_badge)}</div>
       </div>
-      <div class="target-pill">1 Seat ≤ ${max_price:.0f}</div>
+      <div class="target-pill">1 Seat ≤ ${max_price:.0f}{_esc(row_pill)}</div>
     </header>
 
     <div class="banner {banner_class}">
@@ -1258,7 +1282,7 @@ def write_dashboard(
 
     <footer>
       <div>Live feeds: {" · ".join(prov_items)}</div>
-      <div style="margin-top:4px;">Filters: 1 standard ticket purchasable · fees included · obstructed, limited, side-stage (T11–T12, T22–T23, M12, M22), behind-stage, wheelchair/ADA &amp; parking excluded.</div>
+      <div style="margin-top:4px;">Filters: 1 standard ticket purchasable · fees included{_esc(row_filter_note)} · obstructed, limited, side-stage (T11–T12, T22–T23, M12, M22), behind-stage, wheelchair/ADA &amp; parking excluded.</div>
     </footer>
   </div>
 </body>
@@ -1288,6 +1312,7 @@ def run_check(
     dry_run: bool = False,
     include_unverified_view: bool = False,
     dashboard_dir: Optional[Path] = None,
+    max_terrace_row: Optional[int] = 13,
 ) -> List[TicketOffer]:
     providers = build_providers(include_seatgeek=True)
     all_offers: List[TicketOffer] = []
@@ -1296,11 +1321,16 @@ def run_check(
     tz_name = os.environ.get("DISPLAY_TIMEZONE", "America/Los_Angeles").strip() or "America/Los_Angeles"
     now_dt, tz_label = get_display_now(tz_name)
     ts_str = now_dt.strftime(f"%Y-%m-%d %H:%M:%S {tz_label}")
-    print(f"\n[{ts_str}] Scanning LA Olivia Rodrigo shows (1 unobstructed ticket <= ${max_price:.2f} w/ fees)...")
+    row_desc = f", Terrace <= Row {max_terrace_row}" if max_terrace_row and max_terrace_row > 0 else ""
+    print(f"\n[{ts_str}] Scanning LA Olivia Rodrigo shows (1 unobstructed ticket <= ${max_price:.2f} w/ fees{row_desc})...")
 
     for provider in providers:
         try:
-            offers, event_count = provider.fetch_la_offers()
+            raw_offers, event_count = provider.fetch_la_offers()
+            offers = [
+                o for o in raw_offers
+                if not exceeds_max_terrace_row(o.section, o.row, max_terrace_row)
+            ]
             cheapest = min((o.total_price for o in offers), default=None)
             cheapest_str = f"${cheapest:.2f}" if cheapest is not None else "none"
             print(
@@ -1344,6 +1374,7 @@ def run_check(
             provider_stats=provider_stats,
             max_price=max_price,
             tz_name=tz_name,
+            max_terrace_row=max_terrace_row,
         )
         print(f"  Dashboard updated: {out_html}")
 
@@ -1429,6 +1460,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         help="Max all-in price in USD including fees (default: MAX_PRICE env or 400)",
     )
     parser.add_argument(
+        "--max-terrace-row",
+        type=int,
+        default=None,
+        help="Max Terrace row to include (0 disables cap; default: MAX_TERRACE_ROW env or 13).",
+    )
+    parser.add_argument(
         "--watch",
         action="store_true",
         help="Keep running continuously on an interval instead of checking once.",
@@ -1469,6 +1506,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if args.max_price is not None
         else float(os.environ.get("MAX_PRICE") or "400")
     )
+    max_terrace_row = (
+        args.max_terrace_row
+        if args.max_terrace_row is not None
+        else int(os.environ.get("MAX_TERRACE_ROW") or "13")
+    )
     interval = (
         args.interval
         if args.interval is not None
@@ -1484,6 +1526,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             dry_run=args.dry_run,
             include_unverified_view=args.include_seatgeek_unverified,
             dashboard_dir=args.dashboard_dir,
+            max_terrace_row=max_terrace_row,
         )
         return 0
 
@@ -1496,6 +1539,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 dry_run=args.dry_run,
                 include_unverified_view=args.include_seatgeek_unverified,
                 dashboard_dir=args.dashboard_dir,
+                max_terrace_row=max_terrace_row,
             )
         except KeyboardInterrupt:
             print("\nStopped.")
