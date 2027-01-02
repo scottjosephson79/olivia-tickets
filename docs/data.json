@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2027-01-02T02:14:56.612057+00:00",
-  "updated_human": "Jan 1, 7:14 PM MST",
+  "updated_at_utc": "2027-01-02T03:04:56.812618+00:00",
+  "updated_human": "Jan 1, 8:04 PM MST",
   "max_price": 400.0,
   "match_count": 0,
   "cheapest_verified": {
@@ -25,7 +25,7 @@
     {
       "name": "Gametime",
       "shows": 10,
-      "listings": 405,
+      "listings": 404,
       "cheapest": 453.0,
       "error": null
     },
