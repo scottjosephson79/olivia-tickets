@@ -1,21 +1,21 @@
 {
-  "updated_at_utc": "2027-01-02T03:04:56.812618+00:00",
-  "updated_human": "Jan 1, 8:04 PM MST",
+  "updated_at_utc": "2027-01-02T03:52:37.286182+00:00",
+  "updated_human": "Jan 1, 8:52 PM MST",
   "max_price": 400.0,
   "match_count": 0,
   "cheapest_verified": {
     "marketplace": "Gametime",
     "event_id": "69faf0662ad987d418f48434",
-    "listing_id": "6b37e3572317cf7d251f9621",
+    "listing_id": "69fb94b3e05b97a889449842",
     "event_name": "Olivia Rodrigo",
     "event_date": "2027-01-24T19:00:00",
     "venue": "Intuit Dome",
     "city": "Inglewood, CA",
-    "section": "T32",
+    "section": "T7",
     "row": "14",
-    "base_price": 393.0,
-    "fees": 60.0,
-    "total_price": 453.0,
+    "base_price": 406.0,
+    "fees": 62.0,
+    "total_price": 468.0,
     "url": "https://gametime.co/concert/olivia-rodrigo-tickets/1-24-2027-inglewood-ca-intuit-dome/events/69faf0662ad987d418f48434",
     "view_verified": true,
     "notes": ""
@@ -25,8 +25,8 @@
     {
       "name": "Gametime",
       "shows": 10,
-      "listings": 404,
-      "cheapest": 453.0,
+      "listings": 403,
+      "cheapest": 468.0,
       "error": null
     },
     {
@@ -38,23 +38,6 @@
     }
   ],
   "top_offers": [
-    {
-      "marketplace": "Gametime",
-      "event_id": "69faf0662ad987d418f48434",
-      "listing_id": "6b37e3572317cf7d251f9621",
-      "event_name": "Olivia Rodrigo",
-      "event_date": "2027-01-24T19:00:00",
-      "venue": "Intuit Dome",
-      "city": "Inglewood, CA",
-      "section": "T32",
-      "row": "14",
-      "base_price": 393.0,
-      "fees": 60.0,
-      "total_price": 453.0,
-      "url": "https://gametime.co/concert/olivia-rodrigo-tickets/1-24-2027-inglewood-ca-intuit-dome/events/69faf0662ad987d418f48434",
-      "view_verified": true,
-      "notes": ""
-    },
     {
       "marketplace": "Gametime",
       "event_id": "69faf0662ad987d418f48434",
@@ -105,23 +88,6 @@
       "url": "https://gametime.co/concert/olivia-rodrigo-tickets/1-25-2027-inglewood-ca-intuit-dome/events/69fbfa8a4eac9b352b4edc15",
       "view_verified": true,
       "notes": ""
-    },
-    {
-      "marketplace": "TicketSmarter",
-      "event_id": "3375586",
-      "listing_id": "7108316012",
-      "event_name": "Olivia Rodrigo",
-      "event_date": "2027-01-24T19:00:00",
-      "venue": "Intuit Dome",
-      "city": "Inglewood, CA",
-      "section": "TERR32",
-      "row": "14",
-      "base_price": 473.55,
-      "fees": 47.36,
-      "total_price": 520.91,
-      "url": "https://www.ticketsmarter.com/e/olivia-rodrigo-tickets-inglewood-1-24-2027-intuit-dome/3375586",
-      "view_verified": true,
-      "notes": "XFER"
     },
     {
       "marketplace": "Gametime",
@@ -239,6 +205,40 @@
       "fees": 74.0,
       "total_price": 564.0,
       "url": "https://gametime.co/concert/olivia-rodrigo-tickets/1-21-2027-inglewood-ca-intuit-dome/events/69faa7a968d09b14ce98187b",
+      "view_verified": true,
+      "notes": ""
+    },
+    {
+      "marketplace": "Gametime",
+      "event_id": "69fbfa8a4eac9b352b4edc15",
+      "listing_id": "6b37f61c3aff682c63a5061d",
+      "event_name": "Olivia Rodrigo",
+      "event_date": "2027-01-25T19:00:00",
+      "venue": "Intuit Dome",
+      "city": "Inglewood, CA",
+      "section": "T32",
+      "row": "11",
+      "base_price": 490.0,
+      "fees": 75.0,
+      "total_price": 565.0,
+      "url": "https://gametime.co/concert/olivia-rodrigo-tickets/1-25-2027-inglewood-ca-intuit-dome/events/69fbfa8a4eac9b352b4edc15",
+      "view_verified": true,
+      "notes": ""
+    },
+    {
+      "marketplace": "Gametime",
+      "event_id": "69fbfa8a4eac9b352b4edc15",
+      "listing_id": "6b35b556341457bcbcde924e",
+      "event_name": "Olivia Rodrigo",
+      "event_date": "2027-01-25T19:00:00",
+      "venue": "Intuit Dome",
+      "city": "Inglewood, CA",
+      "section": "M6",
+      "row": "17",
+      "base_price": 494.0,
+      "fees": 75.0,
+      "total_price": 569.0,
+      "url": "https://gametime.co/concert/olivia-rodrigo-tickets/1-25-2027-inglewood-ca-intuit-dome/events/69fbfa8a4eac9b352b4edc15",
       "view_verified": true,
       "notes": ""
     }
